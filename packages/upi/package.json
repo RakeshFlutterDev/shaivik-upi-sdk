@@ -1,0 +1,28 @@
+{
+  "name": "@shaivik-upi/upi",
+  "version": "0.1.0",
+  "description": "UPI channel normalization, VPA inference, QR display policy, and provider contract",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md"],
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@shaivik-upi/core": "0.1.0"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

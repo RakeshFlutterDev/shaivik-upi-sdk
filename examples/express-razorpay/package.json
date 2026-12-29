@@ -1,0 +1,16 @@
+{
+  "name": "example-express-razorpay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --experimental-strip-types server.ts"
+  },
+  "dependencies": {
+    "@shaivik-upi/core": "0.1.0",
+    "@shaivik-upi/express": "0.1.0",
+    "@shaivik-upi/provider-razorpay": "0.1.0",
+    "@shaivik-upi/security": "0.1.0",
+    "express": "^5.1.0"
+  }
+}
