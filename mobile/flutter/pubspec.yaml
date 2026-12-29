@@ -1,0 +1,22 @@
+name: shaivik_upi
+description: >-
+  Client-only Flutter SDK for server-authoritative UPI payment flows.
+  Delegates order creation, signature verification, webhooks, and refunds
+  to your merchant backend.
+version: 0.1.0
+homepage: https://github.com/RakeshFlutterDev/shaivik-upi-sdk
+repository: https://github.com/RakeshFlutterDev/shaivik-upi-sdk
+issue_tracker: https://github.com/RakeshFlutterDev/shaivik-upi-sdk/issues
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0

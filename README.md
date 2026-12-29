@@ -38,9 +38,12 @@ An independent, strict-TypeScript, ES-module payment SDK for Node.js (`>= 22`) f
 - Cashfree Payments PG adapter
 - PhonePe PG adapter
 - Paytm PG adapter
-- Flutter mobile SDK (`mobile/`)
+- Bundled Android/iOS native plugin binaries for `mobile/flutter` (the pure Flutter client foundation `shaivik_upi` is implemented with an injectable `MethodChannel` bridge)
 - Kotlin Multiplatform mobile SDK (`mobile/`)
 - Database-specific store adapters (PostgreSQL / TypeORM / Prisma)
+
+### Mobile Client Foundation (`mobile/flutter/`)
+- `shaivik_upi` (`v0.1.0` foundation, not published to `pub.dev`) — client-only Flutter SDK enforcing server-verified payment outcomes via your merchant backend. See [mobile/flutter/README.md](./mobile/flutter/README.md).
 
 ## Quick Start
 
