@@ -2,7 +2,9 @@
   "name": "@shaivik-upi/core",
   "version": "0.1.0",
   "description": "Core payment contracts, state machine, routing, and orchestration for Shaivik UPI SDK",
+  "license": "Apache-2.0",
   "type": "module",
+  "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -15,6 +17,16 @@
   "engines": {
     "node": ">=22"
   },
+  "keywords": ["upi", "payments", "sdk", "typescript", "esm"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RakeshFlutterDev/shaivik-upi-sdk.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/RakeshFlutterDev/shaivik-upi-sdk/issues"
+  },
+  "homepage": "https://github.com/RakeshFlutterDev/shaivik-upi-sdk#readme",
   "scripts": {
     "build": "tsc -b",
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""

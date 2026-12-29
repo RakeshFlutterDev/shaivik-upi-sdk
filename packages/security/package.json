@@ -2,7 +2,9 @@
   "name": "@shaivik-upi/security",
   "version": "0.1.0",
   "description": "Security primitives, SSRF protection, AES-256-GCM cipher, checkout tokens, and redacted logging",
+  "license": "Apache-2.0",
   "type": "module",
+  "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -15,6 +17,16 @@
   "engines": {
     "node": ">=22"
   },
+  "keywords": ["upi", "payments", "security", "ssrf", "hmac", "aes-gcm"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RakeshFlutterDev/shaivik-upi-sdk.git",
+    "directory": "packages/security"
+  },
+  "bugs": {
+    "url": "https://github.com/RakeshFlutterDev/shaivik-upi-sdk/issues"
+  },
+  "homepage": "https://github.com/RakeshFlutterDev/shaivik-upi-sdk#readme",
   "dependencies": {
     "@shaivik-upi/core": "0.1.0"
   },

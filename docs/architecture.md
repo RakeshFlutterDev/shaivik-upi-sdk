@@ -2,20 +2,23 @@
 
 Shaivik UPI SDK uses strict TypeScript, ES modules, and dependency inversion so your payment logic never depends on a specific database, web framework, or payment processor.
 
-## Dependency Graph
+## Package Dependency Graph
 
-```text
-@shaivik-upi/core
-  ▲          ▲               ▲
-  │          │               │
-@shaivik-upi/upi   @shaivik-upi/security
-  ▲                  ▲
-  └──────┬───────────┘
-         │
-@shaivik-upi/provider-razorpay
-         ▲
-         │
-@shaivik-upi/express  (peerDep: express >= 4.18 || >= 5)
+```mermaid
+flowchart TB
+  EXPRESS["@shaivik-upi/express\n(optional peer: express)"]
+  RZP["@shaivik-upi/provider-razorpay\n(native fetch + node:crypto)"]
+  UPI["@shaivik-upi/upi\n(UPI channels & QR policy)"]
+  SEC["@shaivik-upi/security\n(HMAC, AES-GCM, SSRF, logger)"]
+  CORE["@shaivik-upi/core\n(contracts, state machine, orchestrator)"]
+
+  EXPRESS --> CORE
+  EXPRESS --> SEC
+  RZP --> CORE
+  RZP --> UPI
+  RZP --> SEC
+  UPI --> CORE
+  SEC --> CORE
 ```
 
 ## Processor vs. UPI Channel Model

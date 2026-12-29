@@ -2,7 +2,9 @@
   "name": "@shaivik-upi/upi",
   "version": "0.1.0",
   "description": "UPI channel normalization, VPA inference, QR display policy, and provider contract",
+  "license": "Apache-2.0",
   "type": "module",
+  "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -15,6 +17,16 @@
   "engines": {
     "node": ">=22"
   },
+  "keywords": ["upi", "payments", "qr", "gpay", "phonepe", "paytm", "bhim"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RakeshFlutterDev/shaivik-upi-sdk.git",
+    "directory": "packages/upi"
+  },
+  "bugs": {
+    "url": "https://github.com/RakeshFlutterDev/shaivik-upi-sdk/issues"
+  },
+  "homepage": "https://github.com/RakeshFlutterDev/shaivik-upi-sdk#readme",
   "dependencies": {
     "@shaivik-upi/core": "0.1.0"
   },

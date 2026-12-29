@@ -2,7 +2,9 @@
   "name": "@shaivik-upi/provider-razorpay",
   "version": "0.1.0",
   "description": "Razorpay payment processor adapter for Shaivik UPI SDK (native fetch + node:crypto)",
+  "license": "Apache-2.0",
   "type": "module",
+  "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -15,6 +17,16 @@
   "engines": {
     "node": ">=22"
   },
+  "keywords": ["upi", "razorpay", "payments", "webhooks", "refunds", "qr"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RakeshFlutterDev/shaivik-upi-sdk.git",
+    "directory": "packages/provider-razorpay"
+  },
+  "bugs": {
+    "url": "https://github.com/RakeshFlutterDev/shaivik-upi-sdk/issues"
+  },
+  "homepage": "https://github.com/RakeshFlutterDev/shaivik-upi-sdk#readme",
   "dependencies": {
     "@shaivik-upi/core": "0.1.0",
     "@shaivik-upi/security": "0.1.0",
