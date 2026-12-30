@@ -1,60 +1,61 @@
 # Shaivik UPI SDK
 
-An independent, strict-TypeScript, ES-module payment SDK for Node.js (`>= 22`) focused on **server-authoritative UPI payment verification**, **clean provider abstraction**, and **defense-in-depth security**.
+A modular, strict-TypeScript & Flutter SDK ecosystem for **server-authoritative UPI payment verification**, **clean processor abstraction**, and **defense-in-depth security**.
 
-> **Status:** `v0.1.0` (Pre-publication — awaiting final ownership/license approval and release review).  
-> **Implemented processor:** Razorpay (`@shaivik-upi/provider-razorpay`).  
-> **UPI payment channels (not processors):** Google Pay (`GPAY`), PhonePe (`PHONEPE`), Paytm (`PAYTM`), BHIM (`BHIM`), Other UPI (`OTHER_UPI`), and Dynamic UPI QR (`UPI_QR`).
+- **Implemented payment processor:** Razorpay (`@shaivik-upi/provider-razorpay`)
+- **UPI payment channels (not processors):** `GPAY`, `PHONEPE`, `PAYTM`, `BHIM`, `OTHER_UPI`, `UPI_QR`
+- **Client SDK:** `shaivik_upi` (`mobile/flutter/`) — client-only, zero processor secrets on device
+- **License:** [Apache License 2.0](./LICENSE)
 
----
+> **Release status:** Pre-publication (`v0.1.0` backend tagged internally; `v0.2.0` Flutter foundation prepared). Packages are not yet published to `npm` or `pub.dev`.
 
 ## Packages
 
-| Package | Purpose | Runtime Dependencies |
+### Backend (Node.js `>= 22`, TypeScript ESM)
+
+| Package | Purpose | Third-Party Runtime Deps |
 | --- | --- | --- |
-| `@shaivik-upi/core` | Domain statuses, `PaymentError`, state machine, provider & store interfaces, `PaymentProviderRouter`, `PaymentOrchestrator`, `InMemoryPaymentStore` | None (Node built-ins only) |
-| `@shaivik-upi/upi` | `UpiPaymentProvider` contract, `UPI_CHANNELS`, normalization, VPA channel inference, checkout QR display policy | `@shaivik-upi/core` |
-| `@shaivik-upi/security` | Timing-safe HMAC helpers, dedicated checkout access tokens, AES-256-GCM cipher, SSRF-hardened HTTP helper (DNS pinning), redacted logger, security alerts, URL/redirect/webhook validators, idempotency hash | `@shaivik-upi/core` |
-| `@shaivik-upi/provider-razorpay` | Razorpay processor adapter (native `fetch` + `node:crypto`): orders, UPI intent checkout config, single-use dynamic QR, payment verification, order/QR status polling, refunds, webhook signature verification, client checkout options helper | `@shaivik-upi/core`, `@shaivik-upi/upi`, `@shaivik-upi/security` |
-| `@shaivik-upi/express` | Optional Express adapter: API credential auth middleware, raw-body webhook handler, payment/checkout/status/confirm/refund routes | `@shaivik-upi/*`, peerDep `express >= 4.18 \|\| >= 5` |
+| `@shaivik-upi/core` | `PaymentError`, statuses, state machine, provider & store contracts, `PaymentProviderRouter`, `PaymentOrchestrator`, `InMemoryPaymentStore` | None |
+| `@shaivik-upi/upi` | `UpiPaymentProvider` contract, `UPI_CHANNELS` normalization, VPA inference, checkout QR display policy | None |
+| `@shaivik-upi/security` | Timing-safe HMAC & secret hashes, dedicated checkout tokens, AES-256-GCM cipher (HKDF `v2:`), SSRF-hardened `safeHttpRequest` (DNS pinning), redacted logger, security alerts | None |
+| `@shaivik-upi/provider-razorpay` | Razorpay adapter (native `fetch` + `node:crypto`): orders, UPI intent config, single-use dynamic QR, server-authoritative verification, order/QR polling, refunds, webhooks | None |
+| `@shaivik-upi/express` | Optional Express adapter: API auth middleware, raw-body Razorpay webhook handler, create/verify/refund/reconcile routes | Peer: `express >= 4.18 \|\| >= 5` |
 
-## Feature Matrix
+### Mobile Client (`mobile/flutter/`)
 
-### Implemented (`v0.1.0`)
-- Payment order creation & validation
-- Server-authoritative payment signature + status/amount/currency verification
-- Razorpay webhook HMAC-SHA256 verification (constant-time) & duplicate event protection
-- Single-use dynamic UPI QR & UPI intent checkout config generation (Razorpay)
-- Full and partial refund operations with in-memory concurrency guard
-- Payment reconciliation (`reconcilePayment`)
-- Idempotency key payload hashing
-- Strict `TEST` / `LIVE` environment isolation (including Razorpay key prefix check)
-- SSRF-hardened outbound HTTP helper with DNS pinning
-- Secret & PII log redaction
-- AES-256-GCM encryption at rest (legacy CBC disabled by default)
-- Dedicated HMAC checkout access tokens (no cross-key fallback)
+| Package | Purpose | Third-Party Runtime Deps |
+| --- | --- | --- |
+| `shaivik_upi` | Client-only Flutter SDK foundation: typed models, `MerchantBackendClient`, `HttpMerchantBackendClient`, `MethodChannel` platform bridge, polling, redaction | None (`flutter` SDK only) |
 
-### Planned (Not Implemented in `v0.1.0`)
-- Cashfree Payments PG adapter
-- PhonePe PG adapter
-- Paytm PG adapter
-- Bundled Android/iOS native plugin binaries for `mobile/flutter` (the pure Flutter client foundation `shaivik_upi` is implemented with an injectable `MethodChannel` bridge)
-- Kotlin Multiplatform mobile SDK (`mobile/`)
-- Database-specific store adapters (PostgreSQL / TypeORM / Prisma)
+## Implemented vs. Planned
 
-### Mobile Client Foundation (`mobile/flutter/`)
-- `shaivik_upi` (`v0.1.0` foundation, not published to `pub.dev`) — client-only Flutter SDK enforcing server-verified payment outcomes via your merchant backend. See [mobile/flutter/README.md](./mobile/flutter/README.md).
+### Implemented
+- Order creation & validation, server-authoritative payment verification, raw-body webhook HMAC verification & replay protection, full/partial refunds, reconciliation, idempotency payload hashing, `TEST`/`LIVE` key-prefix isolation, SSRF protection, secret/PII redaction, AES-256-GCM encryption (legacy CBC disabled by default), dedicated checkout access tokens
+- Razorpay processor adapter + optional Express adapter + mocked Express example (`examples/express-razorpay`)
+- Client-only Flutter SDK foundation (`shaivik_upi`) with mock example (`mobile/flutter/example`)
+
+### Planned (Not Implemented)
+- Cashfree PG, PhonePe PG, and Paytm PG processor adapters
+- Bundled Android/iOS native plugin binaries for `in.shaivik.upi/bridge`
+- Kotlin Multiplatform mobile SDK
+- Database-specific `PaymentStore` adapters (PostgreSQL / Prisma / TypeORM)
 
 ## Quick Start
 
 ```bash
-npm install
+# Backend packages
+npm ci
 npm run build
 npm run lint
 npm test
-```
 
-See [examples/express-razorpay](./examples/express-razorpay) for a minimal runnable integration using explicit configuration and an in-memory store.
+# Flutter client SDK
+cd mobile/flutter
+flutter pub get
+dart format --set-exit-if-changed .
+flutter analyze
+flutter test
+```
 
 ## Documentation
 
@@ -63,15 +64,18 @@ See [examples/express-razorpay](./examples/express-razorpay) for a minimal runna
 - [Razorpay Setup Guide](./docs/razorpay-setup.md)
 - [Payment Verification Guide](./docs/payment-verification.md)
 - [Provider Capability Matrix](./docs/provider-capabilities.md)
-- [Security Policy](./SECURITY.md)
-- [Roadmap](./ROADMAP.md)
+- [Flutter Integration Guide](./docs/flutter-integration.md)
+- [Mobile Security Model](./docs/mobile-security.md)
+- [Platform Limitations (Android & iOS)](./docs/platform-limitations.md)
+- [Roadmap](./ROADMAP.md) | [Security Policy](./SECURITY.md) | [Contributing](./CONTRIBUTING.md) | [Support](./SUPPORT.md)
 
 ## Security Principles
 
-- **Explicit configuration only:** No implicit `process.env.RAZORPAY_*` reads inside SDK packages.
-- **No hidden test mocks:** Production adapters never switch to mock responses based on `NODE_ENV`.
-- **Constant-time verification:** All signature and secret-hash checks use `crypto.timingSafeEqual`.
-- **Separate cryptographic keys:** Checkout access tokens and at-rest encryption never share fallback secrets.
+- **Zero implicit credential loading:** No `process.env.RAZORPAY_*` reads in backend packages; zero secrets in Flutter.
+- **No hidden mocks:** Tests inject `httpFetch` / `HttpTransport` explicitly rather than switching on `NODE_ENV`.
+- **Constant-time verification:** All HMAC signatures and secret hashes use `crypto.timingSafeEqual`.
+- **Key separation:** Checkout access token signing secrets and encryption keys never fall back to one another.
+- **Server-authoritative finality:** Client callbacks never determine payment success; only backend verification settles payments.
 
 ## License
 

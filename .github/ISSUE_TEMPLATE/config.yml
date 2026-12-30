@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Report
+    url: https://github.com/RakeshFlutterDev/shaivik-upi-sdk/security/advisories/new
+    about: Please report security vulnerabilities privately — never open a public issue.
+  - name: Documentation
+    url: https://github.com/RakeshFlutterDev/shaivik-upi-sdk#documentation
+    about: Review architecture, setup, verification, and platform limitation guides first.
